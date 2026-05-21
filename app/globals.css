@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: 255 255 255;
+  --foreground: 15 23 33;
+  --card: 255 255 255;
+  --muted: 241 238 234;
+  --line: 221 216 210;
+  --font-sans: "Avenir Next", "Gill Sans", "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 6 11 16;
+  --foreground: 240 247 250;
+  --card: 14 23 31;
+  --muted: 18 32 43;
+  --line: 46 74 92;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: var(--font-sans), sans-serif;
+}
+
+::selection {
+  background: rgba(47, 143, 105, 0.2);
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-[1420px] px-4 sm:px-6 lg:px-10;
+}
+
+.glass-panel {
+  @apply border border-white/20 bg-white/70 shadow-glass backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+}
+
+.section-title {
+  @apply max-w-4xl text-3xl font-semibold tracking-tight text-ink md:text-5xl;
+}
+
+.section-copy {
+  @apply max-w-3xl text-base leading-8 text-slate-600 md:text-lg;
+}
+
+.gradient-ring {
+  position: relative;
+}
+
+.gradient-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(199, 150, 59, 0.4), rgba(23, 107, 135, 0.3), rgba(47, 143, 105, 0.28));
+  z-index: -1;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.dark .hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.editorial-panel {
+  @apply rounded-[32px] border border-[#ded7d0] bg-[#f1eeea] shadow-soft;
+}
+
+.paper-card {
+  @apply rounded-[28px] border border-[#e4ddd6] bg-white shadow-soft;
+}
+
+.soft-label {
+  @apply text-xs font-semibold uppercase tracking-[0.32em] text-slate-500;
+}
+
+.warm-button {
+  @apply inline-flex items-center justify-center rounded-2xl bg-sun px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#de7f11];
+}

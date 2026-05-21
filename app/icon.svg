@@ -1,0 +1,53 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="18" y1="16" x2="110" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#44A86F"/>
+      <stop offset="0.56" stop-color="#17788B"/>
+      <stop offset="1" stop-color="#112B4A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(94 28) rotate(132.975) scale(57.7327)">
+      <stop stop-color="#FFD16A" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#FFD16A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="63" y1="46" x2="63" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD979"/>
+      <stop offset="1" stop-color="#EAA719"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="8" y="8" width="112" height="112" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#bg)"/>
+    <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="29.25" stroke="white" stroke-opacity="0.18" stroke-width="1.5"/>
+    <circle cx="94" cy="28" r="36" fill="url(#glow)"/>
+    <path d="M35 17V111" stroke="white" stroke-opacity="0.08" stroke-width="1.5"/>
+    <path d="M55 17V111" stroke="white" stroke-opacity="0.08" stroke-width="1.5"/>
+    <path d="M75 17V111" stroke="white" stroke-opacity="0.08" stroke-width="1.5"/>
+    <path d="M95 17V111" stroke="white" stroke-opacity="0.08" stroke-width="1.5"/>
+    <path d="M17 43H111" stroke="white" stroke-opacity="0.08" stroke-width="1.5"/>
+    <path d="M17 65H111" stroke="white" stroke-opacity="0.08" stroke-width="1.5"/>
+    <path d="M17 87H111" stroke="white" stroke-opacity="0.08" stroke-width="1.5"/>
+    <path
+      d="M85 34C79 28 70 25 60 25C44 25 31 35 31 49C31 60 38 67 51 72L66 78C73 81 77 85 77 91C77 101 67 107 53 107C42 107 32 103 24 96"
+      stroke="white"
+      stroke-width="12"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M94 41C88 52 77 59 64 59C50 59 41 66 41 78C41 85 44 91 49 96"
+      stroke="white"
+      stroke-width="10"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-opacity="0.92"
+    />
+    <path
+      d="M65 48C73 54 75 65 69 74C65 80 58 83 51 82C50 74 51 66 55 59C57 55 61 51 65 48Z"
+      fill="url(#leaf)"
+    />
+    <path d="M54 79C59 72 64 65 70 58" stroke="#FFF5DC" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

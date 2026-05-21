@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  summary     String
+  content     String
+  icon        String
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Event {
+  id          String      @id @default(cuid())
+  title       String
+  slug        String      @unique
+  summary     String
+  content     String
+  location    String
+  eventDate   DateTime
+  coverImage  String
+  mediaAssets MediaAsset[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String
+  coverImage  String?
+  published   Boolean  @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model GalleryAlbum {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  mediaAssets MediaAsset[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model MediaAsset {
+  id          String        @id @default(cuid())
+  url         String
+  type        String
+  altText     String?
+  publicId    String?
+  album       GalleryAlbum? @relation(fields: [albumId], references: [id])
+  albumId     String?
+  event       Event?        @relation(fields: [eventId], references: [id])
+  eventId     String?
+  createdAt   DateTime      @default(now())
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  name        String
+  role        String
+  quote       String
+  isFeatured  Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Donation {
+  id               String   @id @default(cuid())
+  donorName        String
+  donorEmail       String
+  amount           Decimal  @db.Decimal(10, 2)
+  currency         String   @default("INR")
+  frequency        String
+  paymentGateway   String
+  paymentStatus    String
+  receiptNumber    String   @unique
+  campaign         String?
+  transactionRef   String?
+  createdAt        DateTime @default(now())
+}
+
+model VolunteerApplication {
+  id          String   @id @default(cuid())
+  fullName    String
+  email       String
+  phone       String
+  city        String
+  interests   String
+  availability String
+  message     String?
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteStat {
+  id         String   @id @default(cuid())
+  label      String
+  value      String
+  note       String?
+  order      Int      @default(0)
+  updatedAt  DateTime @updatedAt
+}
+
+model HomeBanner {
+  id          String   @id @default(cuid())
+  headline    String
+  subheadline String
+  ctaPrimary  String
+  ctaSecondary String
+  imageUrl    String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ContactInfo {
+  id            String   @id @default(cuid())
+  email         String
+  phone         String
+  whatsapp      String
+  address       String
+  mapEmbedUrl   String
+  updatedAt     DateTime @updatedAt
+}
